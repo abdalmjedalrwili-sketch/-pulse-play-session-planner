@@ -29,6 +29,6 @@ test('returns co-op guidance for multiplayer questions', () => {
   assert.match(getCompanionReply('How do I plan a co-op night?'), /voice chat/i);
 });
 
-test('returns spoiler-conscious guidance when asked about spoilers', () => {
-  assert.match(getCompanionReply('Can you avoid spoilers?'), /spoiler-light/i);
+test('returns spoiler-conscious guidance without claiming game knowledge', () => {
+  assert.match(getCompanionReply('Can you avoid spoilers?'), /does not have a game database/i);
 });
