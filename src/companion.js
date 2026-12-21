@@ -5,7 +5,7 @@ const GOALS = {
     break: 'Step away from the screen, stretch, and hydrate.',
     finish: 'Note your next objective so it is easy to resume.'
   },
-  co-op: {
+  'co-op': {
     warmup: 'Check everyone is ready, update the game, and test voice chat.',
     main: 'Play your chosen co-op activity together.',
     break: 'Pause together and check that everyone wants to continue.',
