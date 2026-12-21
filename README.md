@@ -1,17 +1,23 @@
 # Pulse — Play Session Planner
 
-Pulse is a small, local-first planning companion for people who play games on PlayStation and other platforms. It helps players turn a vague idea for a gaming night into a practical session plan, with a lightweight built-in helper for common planning questions.
+Pulse is a free, local-first gaming session planner. It helps players split available time into a warm-up, focused play, breaks, and a wrap-up.
 
-**Pulse is an independent community project. It is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment or PlayStation.**
+**Independent community project. Not affiliated with or endorsed by Sony Interactive Entertainment or PlayStation.**
 
-## What it does
+## Features
 
-- **Build a session plan:** choose a session length and goal to get a suggested warm-up, main activity, break, and wrap-up.
-- **Get quick planning tips:** ask the built-in helper about session planning, co-op nights, breaks, or spoiler-conscious play.
-- **Works in your browser:** no account, API key, backend, or external AI service is required.
-- **Privacy-friendly by design:** the app does not send chat messages or plans to a server. The current version keeps interaction in the page and does not use analytics.
+- Generate a schedule from 15 minutes to 6 hours.
+- Choose a goal: balanced, progress, co-op, or relaxed.
+- Save up to 20 plans in the current browser on the current device.
+- Load and delete saved plans.
+- Export a plan as JSON.
+- Use a small rule-based helper for general planning tips.
 
-> Pulse is a planning utility, not an AI chatbot. Its responses are rule-based suggestions and should be treated as starting points you can edit.
+The helper is **not an AI model** and does not have a game database. It does not verify game facts, builds, walkthroughs, or story details.
+
+## Privacy
+
+Pulse does not require an account or send plans to a project backend. Saved plans use this browser's local storage. Clearing site data or using another browser/device will not carry saved plans over. Export JSON if you want a portable backup.
 
 ## Run locally
 
@@ -24,9 +30,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
-
-## Verify the project
+## Verify
 
 ```bash
 npm test
@@ -37,34 +41,28 @@ npm run build
 
 ```text
 src/
-  companion.js       # Pure planning and suggestion logic
-  main.js            # Browser UI behaviour
+  companion.js       # Planning logic and helper responses
+  main.js            # Browser UI, local saves, and JSON export
   style.css          # Application styles
 tests/
-  companion.test.js  # Node.js built-in test suite
+  companion.test.js  # Unit tests
 .github/
-  workflows/ci.yml   # Automated test and production-build checks
+  workflows/ci.yml   # Automated checks on pushes and pull requests
 ```
 
 ## Contributing
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. Bug reports should include reproduction steps, expected behaviour, actual behaviour, and browser/Node versions where relevant.
-
-Please keep changes focused, document user-visible behaviour, and add or update tests when changing the planning logic.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please report reproducible bugs and include steps, expected behaviour, actual behaviour, and environment details. Add tests for changes to planning logic.
 
 ## Roadmap
 
-- [ ] Editable saved session templates
-- [ ] Optional game backlog with local-only storage
-- [ ] More accessible keyboard and screen-reader flows
-- [ ] Additional tested planning templates
+- [ ] Import a previously exported plan
+- [ ] Custom editable session steps
+- [ ] Accessible keyboard and screen-reader improvements
+- [ ] More planning templates, backed by tests
 
-Roadmap items are proposals, not promises. Check the issue tracker for current work.
+Roadmap items are planned ideas, not completed features.
 
 ## License
 
-Pulse is released under the MIT License. See [LICENSE](LICENSE).
-
-## Maintainer
-
-This repository is maintained by its owner. The project is actively being developed; contributions and constructive feedback are welcome.
+Apache License 2.0. See [LICENSE](LICENSE).
