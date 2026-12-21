@@ -42,7 +42,38 @@
         <form id="chat-form"><input id="chat-input" aria-label="Message Pulse" autocomplete="off" placeholder="Ask Pulse about a game..." /><button aria-label="Send message">↑</button></form>
       </section>
 
-      <section class="features" id="features">
+
+      <section class="planner-card" id="planner">
+        <div class="planner-heading">
+          <p class="eyebrow"><i></i> MAKE YOUR TIME COUNT</p>
+          <h2>BUILD A SESSION PLAN.</h2>
+          <p>Choose your available time and what you want from the session. Pulse creates a simple plan you can adjust.</p>
+        </div>
+        <form id="planner-form" class="planner-form">
+          <label>Session length
+            <select name="minutes">
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">90 minutes</option>
+              <option value="120">2 hours</option>
+              <option value="180">3 hours</option>
+            </select>
+          </label>
+          <label>Session goal
+            <select name="goal">
+              <option value="balanced" selected>Balanced</option>
+              <option value="progress">Make progress</option>
+              <option value="co-op">Play with friends</option>
+              <option value="relaxed">Relax and explore</option>
+            </select>
+          </label>
+          <button type="submit">BUILD MY PLAN <span>→</span></button>
+        </form>
+        <div id="planner-output" class="planner-output" aria-live="polite">
+          <p>Your plan will appear here.</p>
+        </div>
+      </section>
+\n      <section class="features" id="features">
         <p class="eyebrow"><i></i> BUILT FOR THE WAY YOU PLAY</p><h2>KEEP YOUR HEAD<br /><span>IN THE GAME.</span></h2>
         <div class="feature-grid">
           <article><span class="number">01</span><h3>Game smarter</h3><p>Get clear, spoiler-conscious guidance for your next mission, build, or boss fight.</p><a href="#chat">ASK PULSE <b>→</b></a></article>
