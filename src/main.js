@@ -6,6 +6,10 @@ const input = document.querySelector('#chat-input');
 const conversation = document.querySelector('#conversation');
 const plannerForm = document.querySelector('#planner-form');
 const plannerOutput = document.querySelector('#planner-output');
+const savedPlans = document.querySelector('#saved-plans');
+const saveButton = document.querySelector('#save-plan');
+const exportButton = document.querySelector('#export-plan');
+let currentPlan = null;
 
 function addMessage(text, className) {
   const message = document.createElement('p');
@@ -15,7 +19,7 @@ function addMessage(text, className) {
   conversation.scrollTop = conversation.scrollHeight;
 }
 
-form.addEventListener('submit', (event) => {
+form?.addEventListener('submit', (event) => {
   event.preventDefault();
   const message = input.value.trim();
   if (!message) return;
@@ -24,24 +28,106 @@ form.addEventListener('submit', (event) => {
   addMessage(getCompanionReply(message), 'bot');
 });
 
-if (plannerForm && plannerOutput) {
+function showPlan(plan) {
+  currentPlan = plan;
+  plannerOutput.replaceChildren();
+  const heading = document.createElement('h3');
+  heading.textContent = plan.totalMinutes + '-minute session plan';
+  plannerOutput.append(heading);
+  const list = document.createElement('ol');
+  for (const step of plan.steps) {
+    const item = document.createElement('li');
+    item.textContent = step.minutes + ' min — ' + step.label + ': ' + step.description;
+    list.append(item);
+  }
+  plannerOutput.append(list);
+  saveButton.disabled = false;
+  exportButton.disabled = false;
+}
+
+function readSavedPlans() {
+  try {
+    const value = JSON.parse(localStorage.getItem('pulse.savedPlans') || '[]');
+    return Array.isArray(value) ? value.filter((item) => item && item.plan && Array.isArray(item.plan.steps)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function renderSavedPlans() {
+  if (!savedPlans) return;
+  savedPlans.replaceChildren();
+  const plans = readSavedPlans();
+  if (!plans.length) {
+    const empty = document.createElement('p');
+    empty.className = 'saved-empty';
+    empty.textContent = 'Your saved plans will stay on this device.';
+    savedPlans.append(empty);
+    return;
+  }
+  for (const entry of plans) {
+    const card = document.createElement('article');
+    card.className = 'saved-plan';
+    const title = document.createElement('strong');
+    title.textContent = entry.plan.totalMinutes + ' min · ' + entry.plan.goal;
+    const date = document.createElement('span');
+    date.textContent = new Date(entry.savedAt).toLocaleString();
+    const actions = document.createElement('div');
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.textContent = 'LOAD';
+    load.addEventListener('click', () => showPlan(entry.plan));
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'DELETE';
+    remove.addEventListener('click', () => {
+      try {
+        localStorage.setItem('pulse.savedPlans', JSON.stringify(readSavedPlans().filter((item) => item.id !== entry.id)));
+        renderSavedPlans();
+      } catch {
+        alert('Could not update saved plans in this browser.');
+      }
+    });
+    actions.append(load, remove);
+    card.append(title, date, actions);
+    savedPlans.append(card);
+  }
+}
+
+if (plannerForm && plannerOutput && saveButton && exportButton) {
   plannerForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    const minutes = Number(new FormData(plannerForm).get('minutes'));
-    const goal = String(new FormData(plannerForm).get('goal') || 'balanced');
-    const plan = createSessionPlan(minutes, goal);
-    plannerOutput.replaceChildren();
-
-    const heading = document.createElement('h3');
-    heading.textContent = `${plan.totalMinutes}-minute session plan`;
-    plannerOutput.append(heading);
-
-    const list = document.createElement('ol');
-    for (const step of plan.steps) {
-      const item = document.createElement('li');
-      item.textContent = `${step.minutes} min — ${step.label}: ${step.description}`;
-      list.append(item);
+    const data = new FormData(plannerForm);
+    try {
+      showPlan(createSessionPlan(Number(data.get('minutes')), String(data.get('goal') || 'balanced')));
+    } catch (error) {
+      plannerOutput.textContent = error.message;
     }
-    plannerOutput.append(list);
   });
+  saveButton.disabled = true;
+  exportButton.disabled = true;
+  saveButton.addEventListener('click', () => {
+    if (!currentPlan) return;
+    try {
+      const plans = readSavedPlans();
+      plans.unshift({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), savedAt: new Date().toISOString(), plan: currentPlan });
+      localStorage.setItem('pulse.savedPlans', JSON.stringify(plans.slice(0, 20)));
+      renderSavedPlans();
+      saveButton.textContent = 'SAVED ✓';
+      setTimeout(() => { saveButton.textContent = 'SAVE ON THIS DEVICE'; }, 1600);
+    } catch {
+      alert('Your browser could not save this plan. Check available site storage.');
+    }
+  });
+  exportButton.addEventListener('click', () => {
+    if (!currentPlan) return;
+    const file = new Blob([JSON.stringify(currentPlan, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'pulse-session-plan.json';
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+  renderSavedPlans();
 }
