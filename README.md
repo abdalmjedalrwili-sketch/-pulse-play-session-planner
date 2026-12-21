@@ -24,8 +24,8 @@ Pulse does not require an account or send plans to a project backend. Saved plan
 Requirements: Node.js 20 or newer and npm.
 
 ```bash
-git clone https://github.com/abdalmjedalrwili-sketch/Test.git
-cd Test
+git clone https://github.com/abdalmjedalrwili-sketch/-pulse-play-session-planner.git
+cd -pulse-play-session-planner
 npm install
 npm run dev
 ```
