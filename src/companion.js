@@ -36,7 +36,6 @@ export function createSessionPlan(totalMinutes, goal = 'balanced') {
   const finish = Math.max(5, Math.round(minutes * 0.1));
   const main = minutes - warmup - breakTime - finish;
   const copy = GOALS[selected];
-
   return {
     totalMinutes: minutes,
     goal: selected,
@@ -52,7 +51,7 @@ export function createSessionPlan(totalMinutes, goal = 'balanced') {
 export function getCompanionReply(message) {
   const text = String(message).toLowerCase();
   if (/spoiler/.test(text)) {
-    return 'For a spoiler-light session, tell your group what topics are off-limits before you start. I can offer general planning tips, but I do not know the story of every game.';
+    return 'For a spoiler-light session, agree on story topics to avoid before you start. Pulse does not have a game database, so it cannot verify plot details.';
   }
   if (/coop|co-op|squad|friends|group|multiplayer/.test(text)) {
     return 'For a smoother co-op night: agree on the game and goal, check updates and voice chat, decide how long you will play, and make sure everyone gets a say.';
@@ -61,7 +60,7 @@ export function getCompanionReply(message) {
     return 'Try planning a short break into longer sessions. Stand up, rest your eyes, stretch, and get some water. Adjust the plan whenever you need to.';
   }
   if (/plan|minutes|session|tonight|game night/.test(text)) {
-    return 'Use the session planner below to split your time into a warm-up, main activity, optional break, and wrap-up. Choose a goal that fits your mood.';
+    return 'Use the session planner below to split your time into a warm-up, main activity, optional break, and wrap-up. You can save plans on this device or export them as JSON.';
   }
-  return 'I can help with session planning, co-op preparation, breaks, and spoiler-conscious group rules. Try asking about one of those topics, or use the session planner below.';
+  return 'I can help with session planning, co-op preparation, breaks, and spoiler-conscious group rules. I use built-in rules rather than an online AI model.';
 }
