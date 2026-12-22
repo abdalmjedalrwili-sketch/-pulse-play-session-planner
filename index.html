@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Plan a better gaming session with Pulse, a free local-first play session planner." />
+    <meta name="theme-color" content="#071b4d" />
     <title>Pulse — Play Session Planner</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,11 +23,11 @@
         <div class="hero-copy">
           <p class="eyebrow"><i></i> YOUR GAMING SESSION PLANNER</p>
           <h1>YOUR NEXT<br /><em>PLAY</em> STARTS HERE.</h1>
-          <p class="intro">Build a realistic play schedule, save your favourite session plans on this device, and export them when you need them. No account required.</p>
+          <p class="intro">Build a realistic play schedule, save your favourite session plans on this device, and export or import them when you need them. No account required.</p>
           <div class="actions"><a class="primary" href="#chat">PLAN A SESSION <b>→</b></a><a class="text-link" href="#features">EXPLORE FEATURES <span>↓</span></a></div>
           <p class="platforms"><span class="dot"></span> MADE FOR PLAYERS <b>PS5</b><b>PS4</b></p>
         </div>
-        <div class="console-art" aria-label="Two PlayStation-style controllers">
+        <div class="console-art" aria-label="Two game controllers">
           <div class="glow"></div>
           <div class="controller back"><span class="stick s1"></span><span class="stick s2"></span></div>
           <div class="controller front"><span class="dpad">✚</span><span class="buttons">△<br>○&nbsp;×<br>&nbsp;□</span><span class="touch"></span><span class="stick s1"></span><span class="stick s2"></span></div>
@@ -40,7 +41,6 @@
         <div class="conversation" id="conversation"><p class="bot">Hey! I’m Pulse. I can share simple tips for planning game nights, co-op sessions, and breaks. Use the planner below to build and save a schedule.</p></div>
         <form id="chat-form"><input id="chat-input" aria-label="Message Pulse" autocomplete="off" placeholder="Ask Pulse about a game..." /><button aria-label="Send message">↑</button></form>
       </section>
-
 
       <section class="planner-card" id="planner">
         <div class="planner-heading">
@@ -68,10 +68,14 @@
           </label>
           <button type="submit">BUILD MY PLAN <span>→</span></button>
         </form>
-        <div id="planner-output" class="planner-output" aria-live="polite">
-          <p>Your plan will appear here.</p>
+        <div id="planner-output" class="planner-output" aria-live="polite"><p>Your plan will appear here.</p></div>
+        <div class="planner-actions">
+          <button id="save-plan" type="button" disabled>SAVE ON THIS DEVICE</button>
+          <button id="export-plan" type="button" disabled>EXPORT JSON</button>
+          <label class="import-button" for="import-plan">IMPORT JSON</label>
+          <input id="import-plan" type="file" accept="application/json,.json" aria-label="Import a Pulse session plan" />
         </div>
-        <div class="planner-actions"><button id="save-plan" type="button" disabled>SAVE ON THIS DEVICE</button><button id="export-plan" type="button" disabled>EXPORT JSON</button></div>
+        <p class="import-help">Import a JSON plan previously exported from Pulse. Files are validated before loading.</p>
         <div class="saved-section"><h3>YOUR SAVED PLANS</h3><div id="saved-plans" class="saved-plans" aria-live="polite"></div></div>
       </section>
 
@@ -80,7 +84,7 @@
         <div class="feature-grid">
           <article><span class="number">01</span><h3>Plan your time</h3><p>Split a session into a warm-up, focused play, breaks, and a wrap-up.</p><a href="#planner">BUILD A PLAN <b>→</b></a></article>
           <article><span class="number">02</span><h3>Keep your plans</h3><p>Save schedules locally in your browser and load them again whenever you return.</p><a href="#planner">VIEW SAVED PLANS <b>→</b></a></article>
-          <article><span class="number">03</span><h3>Take it with you</h3><p>Export a plan as JSON so you can back it up or share it with your group.</p><a href="#planner">MAKE A PLAN <b>→</b></a></article>
+          <article><span class="number">03</span><h3>Move plans around</h3><p>Export plans as JSON backups or import them on another device.</p><a href="#planner">IMPORT OR EXPORT <b>→</b></a></article>
         </div>
       </section>
       <footer id="faq"><span class="brand"><span class="pulse-mark">P</span>PULSE</span><p>A LOCAL-FIRST GAMING SESSION PLANNER.</p><p>INDEPENDENT COMMUNITY PROJECT · NOT AFFILIATED WITH PLAYSTATION.</p></footer>
