@@ -6,3 +6,17 @@
 .planner-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.planner-actions button,.saved-plan button{border:1px solid #d6e0f2;background:#fff;color:var(--ink);padding:11px 14px;font:800 9px Manrope;letter-spacing:.7px;cursor:pointer}.planner-actions button:disabled{opacity:.4;cursor:not-allowed}.planner-actions button:first-child{background:var(--blue);border-color:var(--blue);color:#fff}.saved-section{margin-top:28px}.saved-section h3{font:800 11px Manrope;letter-spacing:1px;color:var(--ink)}.saved-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.saved-plan{display:grid;gap:8px;padding:14px;background:#fff;border:1px solid #e1e8f4}.saved-plan strong{font-size:12px;text-transform:capitalize}.saved-plan>span,.saved-empty{font:10px 'DM Mono';color:#71809f}.saved-plan>div{display:flex;gap:7px}.saved-plan button{padding:8px 10px}.signin{text-decoration:none}.signin span{font-size:16px;margin-left:4px}
 
 .import-button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d6e0f2;background:#fff;color:var(--ink);padding:11px 14px;font:800 9px Manrope;letter-spacing:.7px;cursor:pointer}.import-button:hover,.planner-actions button:not(:disabled):hover{border-color:var(--blue);color:var(--blue)}#import-plan{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.import-help{margin:8px 0 0;font:10px 'DM Mono';color:#71809f;line-height:1.6}#import-plan:focus-visible+.import-help{outline:2px solid var(--blue);outline-offset:3px}
+
+
+/* Accessibility and interaction polish */
+:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+button,a,select,.import-button{touch-action:manipulation}
+.planner-form select,.planner-form button,.planner-actions button,.import-button,.saved-plan button{min-height:44px}
+.saved-plan h4{font-size:12px;line-height:1.4;margin:0;text-transform:capitalize}
+#import-plan:focus-visible{outline:none}
+.planner-actions:has(#import-plan:focus-visible) .import-button{outline:3px solid #ffbf47;outline-offset:3px}
+.conversation:focus-visible,.planner-output:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:520px){.planner-actions>*{flex:1 1 100%}.planner-actions button,.import-button{width:100%}}
+
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
