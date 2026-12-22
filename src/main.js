@@ -1,5 +1,5 @@
 import './style.css';
-import { getCompanionReply, createSessionPlan } from './companion.js';
+import { getCompanionReply, createSessionPlan, importSessionPlan } from './companion.js';
 
 const form = document.querySelector('#chat-form');
 const input = document.querySelector('#chat-input');
@@ -9,6 +9,7 @@ const plannerOutput = document.querySelector('#planner-output');
 const savedPlans = document.querySelector('#saved-plans');
 const saveButton = document.querySelector('#save-plan');
 const exportButton = document.querySelector('#export-plan');
+const importInput = document.querySelector('#import-plan');
 let currentPlan = null;
 
 function addMessage(text, className) {
@@ -128,6 +129,20 @@ if (plannerForm && plannerOutput && saveButton && exportButton) {
     link.download = 'pulse-session-plan.json';
     link.click();
     URL.revokeObjectURL(url);
+  });
+  importInput?.addEventListener('change', async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error('Choose a JSON file smaller than 1 MB.');
+      const plan = importSessionPlan(await file.text());
+      showPlan(plan);
+      plannerOutput.setAttribute('data-import-status', 'success');
+    } catch (error) {
+      plannerOutput.textContent = 'Import failed: ' + error.message;
+    } finally {
+      importInput.value = '';
+    }
   });
   renderSavedPlans();
 }
