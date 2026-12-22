@@ -1,23 +1,26 @@
 # Pulse — Play Session Planner
 
-Pulse is a free, local-first gaming session planner. It helps players split available time into a warm-up, focused play, breaks, and a wrap-up.
+[![CI](https://github.com/abdalmjedalrwili-sketch/-pulse-play-session-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/abdalmjedalrwili-sketch/-pulse-play-session-planner/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-**Independent community project. Not affiliated with or endorsed by Sony Interactive Entertainment or PlayStation.**
+**Plan a better gaming session.** Pulse is a free, local-first planner that turns your available play time into a practical schedule with a warm-up, focused play, optional break, and wrap-up.
 
-## Features
+**[Open the live app](https://abdalmjedalrwili-sketch.github.io/-pulse-play-session-planner/)** · **[Report a bug](https://github.com/abdalmjedalrwili-sketch/-pulse-play-session-planner/issues/new?template=bug_report.md)** · **[Request a feature](https://github.com/abdalmjedalrwili-sketch/-pulse-play-session-planner/issues/new?template=feature_request.md)**
 
-- Generate a schedule from 15 minutes to 6 hours.
-- Choose a goal: balanced, progress, co-op, or relaxed.
-- Save up to 20 plans in the current browser on the current device.
-- Load and delete saved plans.
-- Export a plan as JSON.
-- Use a small rule-based helper for general planning tips.
+> Independent community project. Pulse is not affiliated with or endorsed by Sony Interactive Entertainment or PlayStation.
 
-The helper is **not an AI model** and does not have a game database. It does not verify game facts, builds, walkthroughs, or story details.
+## What you can do
 
-## Privacy
+- **Build a session plan:** choose a session length from 15 minutes to 6 hours and a goal: balanced, progress, co-op, or relaxed.
+- **Save locally:** keep up to 20 plans in the current browser on the current device.
+- **Load and delete:** revisit saved plans or remove ones you no longer need.
+- **Export and import:** download a plan as JSON, then import and validate that file on another device.
+- **Get planning prompts:** use the built-in rule-based helper for general session, co-op, break, and spoiler-conscious planning tips.
 
-Pulse does not require an account or send plans to a project backend. Saved plans use this browser's local storage. Clearing site data or using another browser/device will not carry saved plans over. Export JSON if you want a portable backup.
+The helper is **not an AI model** and does not connect to a game database. It cannot verify game facts, builds, walkthroughs, or story details.
+
+## Try it
+
+Visit **[Pulse on GitHub Pages](https://abdalmjedalrwili-sketch.github.io/-pulse-play-session-planner/)**. No account or installation is required.
 
 ## Run locally
 
@@ -30,38 +33,54 @@ npm install
 npm run dev
 ```
 
-## Verify
+Vite prints a local development URL in the terminal.
+
+## Verify changes
 
 ```bash
 npm test
 npm run build
+# or run both:
+npm run check
 ```
+
+GitHub Actions runs the test suite and production build on pushes to `main` and pull requests targeting `main`.
+
+## Privacy and data
+
+- No account is required.
+- Pulse does not send saved plans to a project backend.
+- Saved plans are stored in this browser's local storage and remain on this device/browser.
+- Clearing site data removes local plans. Export JSON first if you want a portable backup.
+- Imported JSON is validated before it is displayed. Importing a file does not upload it.
 
 ## Project structure
 
 ```text
 src/
-  companion.js       # Planning logic and helper responses
-  main.js            # Browser UI, local saves, and JSON export
+  companion.js       # Plan generation, import validation, helper replies
+  main.js            # Browser UI, local saves, import and JSON export
   style.css          # Application styles
 tests/
-  companion.test.js  # Unit tests
+  companion.test.js  # Unit tests for planning and import validation
 .github/
-  workflows/ci.yml   # Automated checks on pushes and pull requests
+  workflows/ci.yml   # Automated test and build checks
 ```
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please report reproducible bugs and include steps, expected behaviour, actual behaviour, and environment details. Add tests for changes to planning logic.
+Contributions are welcome, including bug reports, documentation improvements, accessibility fixes, and tested features. Start with [CONTRIBUTING.md](CONTRIBUTING.md), browse [open issues](https://github.com/abdalmjedalrwili-sketch/-pulse-play-session-planner/issues), or open a new issue using the links above.
+
+For a useful bug report, include reproduction steps, expected behaviour, actual behaviour, and browser/device details. Pull requests should explain the change and include tests for planning logic where appropriate. Please keep changes focused and avoid adding dependencies without a clear reason.
 
 ## Roadmap
 
-- [ ] Import a previously exported plan
 - [ ] Custom editable session steps
 - [ ] Accessible keyboard and screen-reader improvements
 - [ ] More planning templates, backed by tests
+- [ ] Optional printable session summaries
 
-Roadmap items are planned ideas, not completed features.
+Roadmap items are proposals, not completed features. Suggestions and constructive feedback are welcome through GitHub Issues.
 
 ## License
 
