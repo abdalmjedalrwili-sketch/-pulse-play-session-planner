@@ -48,6 +48,46 @@ export function createSessionPlan(totalMinutes, goal = 'balanced') {
   };
 }
 
+/**
+ * Parse and validate a Pulse JSON export before it is displayed or saved.
+ * Accepts either a parsed object or a JSON string.
+ */
+export function importSessionPlan(input) {
+  let plan = input;
+  if (typeof input === 'string') {
+    try {
+      plan = JSON.parse(input);
+    } catch {
+      throw new TypeError('This file is not valid JSON.');
+    }
+  }
+  if (!plan || typeof plan !== 'object' || Array.isArray(plan)) {
+    throw new TypeError('The file must contain a Pulse session plan.');
+  }
+  if (!Number.isInteger(plan.totalMinutes) || plan.totalMinutes < 15 || plan.totalMinutes > 360) {
+    throw new TypeError('The session length must be a whole number from 15 to 360 minutes.');
+  }
+  if (!Array.isArray(plan.steps) || plan.steps.length < 2 || plan.steps.length > 10) {
+    throw new TypeError('The plan must contain between 2 and 10 steps.');
+  }
+  const steps = plan.steps.map((step) => {
+    if (!step || typeof step !== 'object' || typeof step.label !== 'string' ||
+        typeof step.description !== 'string' || !Number.isInteger(step.minutes) || step.minutes < 1) {
+      throw new TypeError('Each step needs a label, description, and positive whole-minute duration.');
+    }
+    return {
+      label: step.label.slice(0, 80),
+      description: step.description.slice(0, 500),
+      minutes: step.minutes
+    };
+  });
+  if (steps.reduce((sum, step) => sum + step.minutes, 0) !== plan.totalMinutes) {
+    throw new TypeError('The step durations must add up to the session length.');
+  }
+  const goal = Object.hasOwn(GOALS, plan.goal) ? plan.goal : 'balanced';
+  return { totalMinutes: plan.totalMinutes, goal, steps };
+}
+
 export function getCompanionReply(message) {
   const text = String(message).toLowerCase();
   if (/spoiler/.test(text)) {
