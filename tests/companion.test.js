@@ -65,3 +65,42 @@ test('rejects unsafe or incomplete plan structures', () => {
     totalMinutes: 15, steps: [{ label: 'Start', minutes: 10, description: 'Get ready' }, { label: 'Missing description', minutes: 5 }]
   }), /Each step/i);
 });
+
+
+test('keeps valid plans within the minimum and maximum supported boundaries', () => {
+  for (const minutes of [15, 16, 59, 60, 359, 360]) {
+    const plan = createSessionPlan(minutes);
+    assert.equal(plan.steps.reduce((sum, step) => sum + step.minutes, 0), minutes);
+    assert.ok(plan.steps.every((step) => Number.isInteger(step.minutes) && step.minutes > 0));
+  }
+});
+
+test('rejects imported steps with blank labels or descriptions', () => {
+  assert.throws(() => importSessionPlan({
+    totalMinutes: 15,
+    steps: [
+      { label: '  ', minutes: 5, description: 'Ready' },
+      { label: 'Play', minutes: 10, description: 'Have fun' }
+    ]
+  }), /non-empty label/i);
+  assert.throws(() => importSessionPlan({
+    totalMinutes: 15,
+    steps: [
+      { label: 'Ready', minutes: 5, description: '  ' },
+      { label: 'Play', minutes: 10, description: 'Have fun' }
+    ]
+  }), /non-empty label/i);
+});
+
+test('trims and bounds imported step text', () => {
+  const imported = importSessionPlan({
+    totalMinutes: 15,
+    steps: [
+      { label: '  ' + 'L'.repeat(100) + '  ', minutes: 5, description: '  Start  ' },
+      { label: 'Play', minutes: 10, description: 'D'.repeat(600) }
+    ]
+  });
+  assert.equal(imported.steps[0].label.length, 80);
+  assert.equal(imported.steps[0].description, 'Start');
+  assert.equal(imported.steps[1].description.length, 500);
+});
