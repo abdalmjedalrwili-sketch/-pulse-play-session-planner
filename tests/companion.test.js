@@ -62,6 +62,6 @@ test('rejects unsafe or incomplete plan structures', () => {
   assert.throws(() => importSessionPlan(null), /Pulse session plan/i);
   assert.throws(() => importSessionPlan({ totalMinutes: 500, steps: [] }), /session length/i);
   assert.throws(() => importSessionPlan({
-    totalMinutes: 15, steps: [{ label: 'Only', minutes: 15 }]
+    totalMinutes: 15, steps: [{ label: 'Start', minutes: 10, description: 'Get ready' }, { label: 'Missing description', minutes: 5 }]
   }), /Each step/i);
 });
