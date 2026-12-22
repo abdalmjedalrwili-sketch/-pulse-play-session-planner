@@ -29,6 +29,18 @@ form?.addEventListener('submit', (event) => {
   addMessage(getCompanionReply(message), 'bot');
 });
 
+function clearPlan(message) {
+  currentPlan = null;
+  saveButton.disabled = true;
+  exportButton.disabled = true;
+  plannerOutput.textContent = message;
+}
+
+function announce(message) {
+  const status = document.querySelector('#app-status');
+  if (status) status.textContent = message;
+}
+
 function showPlan(plan) {
   currentPlan = plan;
   plannerOutput.replaceChildren();
@@ -49,7 +61,16 @@ function showPlan(plan) {
 function readSavedPlans() {
   try {
     const value = JSON.parse(localStorage.getItem('pulse.savedPlans') || '[]');
-    return Array.isArray(value) ? value.filter((item) => item && item.plan && Array.isArray(item.plan.steps)) : [];
+    if (!Array.isArray(value)) return [];
+    return value.slice(0, 20).flatMap((item) => {
+      if (!item || typeof item.id !== 'string' || typeof item.savedAt !== 'string' ||
+          !Number.isFinite(Date.parse(item.savedAt))) return [];
+      try {
+        return [{ id: item.id, savedAt: item.savedAt, plan: importSessionPlan(item.plan) }];
+      } catch {
+        return [];
+      }
+    });
   } catch {
     return [];
   }
@@ -62,14 +83,14 @@ function renderSavedPlans() {
   if (!plans.length) {
     const empty = document.createElement('p');
     empty.className = 'saved-empty';
-    empty.textContent = 'Your saved plans will stay on this device.';
+    empty.textContent = 'No saved plans yet. Save a plan to keep it on this device.';
     savedPlans.append(empty);
     return;
   }
   for (const entry of plans) {
     const card = document.createElement('article');
     card.className = 'saved-plan';
-    const title = document.createElement('strong');
+    const title = document.createElement('h4');
     title.textContent = entry.plan.totalMinutes + ' min · ' + entry.plan.goal;
     const date = document.createElement('span');
     date.textContent = new Date(entry.savedAt).toLocaleString();
@@ -77,16 +98,22 @@ function renderSavedPlans() {
     const load = document.createElement('button');
     load.type = 'button';
     load.textContent = 'LOAD';
-    load.addEventListener('click', () => showPlan(entry.plan));
+    load.setAttribute('aria-label', 'Load ' + entry.plan.totalMinutes + ' minute ' + entry.plan.goal + ' plan');
+    load.addEventListener('click', () => {
+      showPlan(entry.plan);
+      announce('Saved session plan loaded.');
+    });
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.textContent = 'DELETE';
+    remove.setAttribute('aria-label', 'Delete ' + entry.plan.totalMinutes + ' minute ' + entry.plan.goal + ' plan');
     remove.addEventListener('click', () => {
       try {
         localStorage.setItem('pulse.savedPlans', JSON.stringify(readSavedPlans().filter((item) => item.id !== entry.id)));
         renderSavedPlans();
+        announce('Saved plan deleted.');
       } catch {
-        alert('Could not update saved plans in this browser.');
+        announce('Could not update saved plans in this browser.');
       }
     });
     actions.append(load, remove);
@@ -102,7 +129,7 @@ if (plannerForm && plannerOutput && saveButton && exportButton) {
     try {
       showPlan(createSessionPlan(Number(data.get('minutes')), String(data.get('goal') || 'balanced')));
     } catch (error) {
-      plannerOutput.textContent = error.message;
+      clearPlan(error.message);
     }
   });
   saveButton.disabled = true;
@@ -114,10 +141,11 @@ if (plannerForm && plannerOutput && saveButton && exportButton) {
       plans.unshift({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 8), savedAt: new Date().toISOString(), plan: currentPlan });
       localStorage.setItem('pulse.savedPlans', JSON.stringify(plans.slice(0, 20)));
       renderSavedPlans();
+      announce('Session plan saved on this device.');
       saveButton.textContent = 'SAVED ✓';
       setTimeout(() => { saveButton.textContent = 'SAVE ON THIS DEVICE'; }, 1600);
     } catch {
-      alert('Your browser could not save this plan. Check available site storage.');
+      announce('Your browser could not save this plan. Check available site storage.');
     }
   });
   exportButton.addEventListener('click', () => {
@@ -129,6 +157,7 @@ if (plannerForm && plannerOutput && saveButton && exportButton) {
     link.download = 'pulse-session-plan.json';
     link.click();
     URL.revokeObjectURL(url);
+    announce('Session plan exported as JSON.');
   });
   importInput?.addEventListener('change', async () => {
     const file = importInput.files?.[0];
@@ -138,8 +167,10 @@ if (plannerForm && plannerOutput && saveButton && exportButton) {
       const plan = importSessionPlan(await file.text());
       showPlan(plan);
       plannerOutput.setAttribute('data-import-status', 'success');
+      announce('Session plan imported successfully.');
     } catch (error) {
-      plannerOutput.textContent = 'Import failed: ' + error.message;
+      clearPlan('Import failed: ' + error.message);
+      announce('Import failed: ' + error.message);
     } finally {
       importInput.value = '';
     }
