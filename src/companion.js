@@ -72,12 +72,13 @@ export function importSessionPlan(input) {
   }
   const steps = plan.steps.map((step) => {
     if (!step || typeof step !== 'object' || typeof step.label !== 'string' ||
-        typeof step.description !== 'string' || !Number.isInteger(step.minutes) || step.minutes < 1) {
-      throw new TypeError('Each step needs a label, description, and positive whole-minute duration.');
+        typeof step.description !== 'string' || !step.label.trim() || !step.description.trim() ||
+        !Number.isSafeInteger(step.minutes) || step.minutes < 1) {
+      throw new TypeError('Each step needs a non-empty label, description, and positive whole-minute duration.');
     }
     return {
-      label: step.label.slice(0, 80),
-      description: step.description.slice(0, 500),
+      label: step.label.trim().slice(0, 80),
+      description: step.description.trim().slice(0, 500),
       minutes: step.minutes
     };
   });
